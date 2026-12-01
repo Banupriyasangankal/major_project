@@ -1,0 +1,31 @@
+{
+  "input": "../teammate-datasets/datasets/obstacles_rad/images/test/images/01_10072023_mp4-31_jpg.rf.50a601e8244c17df1677a7147661f630.jpg",
+  "original_size": {
+    "width": 1920,
+    "height": 1080
+  },
+  "padded_size": {
+    "width": 1920,
+    "height": 1088
+  },
+  "weights": "../teammate-datasets/weights/lane_best_FIXED.pt",
+  "checkpoint_epoch": 10,
+  "checkpoint_val_dice": 0.7463626543680827,
+  "checkpoint_val_iou": 0.6150934065183004,
+  "logits": {
+    "min": -30.74250030517578,
+    "max": 6.569067001342773,
+    "mean": -15.807435989379883
+  },
+  "probabilities": {
+    "min": 9.357623589846195e-14,
+    "max": 0.9985988736152649,
+    "mean": 0.0034446348436176777
+  },
+  "lane_percent_by_threshold": {
+    "0.3": 0.33641975308641975,
+    "0.5": 0.25390625,
+    "0.7": 0.18233989197530864
+  },
+  "note": "Visual plausibility is not accuracy. Compare masks against hand-labelled lane pixels to measure IoU/Dice."
+}

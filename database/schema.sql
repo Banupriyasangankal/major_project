@@ -1,0 +1,32 @@
+CREATE TABLE IF NOT EXISTS users (
+  id BIGSERIAL PRIMARY KEY,
+  username VARCHAR(100) UNIQUE NOT NULL,
+  password_hash TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE TABLE IF NOT EXISTS sessions (
+  id BIGSERIAL PRIMARY KEY,
+  input_type VARCHAR(20) NOT NULL CHECK (input_type IN ('image','video','live')),
+  source_name TEXT,
+  started_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  ended_at TIMESTAMPTZ,
+  status VARCHAR(20) NOT NULL DEFAULT 'completed'
+);
+CREATE TABLE IF NOT EXISTS detections (
+  id BIGSERIAL PRIMARY KEY,
+  session_id BIGINT NOT NULL REFERENCES sessions(id) ON DELETE CASCADE,
+  detection_type VARCHAR(30) NOT NULL,
+  label VARCHAR(120) NOT NULL,
+  confidence REAL,
+  x1 REAL, y1 REAL, x2 REAL, y2 REAL,
+  frame_index INTEGER,
+  detected_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE TABLE IF NOT EXISTS alerts (
+  id BIGSERIAL PRIMARY KEY,
+  session_id BIGINT NOT NULL REFERENCES sessions(id) ON DELETE CASCADE,
+  detection_id BIGINT REFERENCES detections(id) ON DELETE SET NULL,
+  severity VARCHAR(20) NOT NULL DEFAULT 'info',
+  message TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);

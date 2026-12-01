@@ -1,0 +1,41 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+**/.venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Node
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+
+# Datasets
+teammate-datasets/
+
+# Uploaded files
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Old/extracted model copies
+backend/models/*
+!backend/models/README.md
+
+# Logs and temporary files
+*.log
+.DS_Store
+
+# Temporary backup files
+*.backup
+*.bak
+*.before_*
+*.mobile-camera-backup
+backend/backup_before_model_integration/

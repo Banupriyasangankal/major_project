@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: road-safety-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: road_safety
+      POSTGRES_USER: roadguard
+      POSTGRES_PASSWORD: change_me
+    ports:
+      - "5432:5432"
+    volumes:
+      - road_safety_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U roadguard -d road_safety"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  road_safety_pgdata:
